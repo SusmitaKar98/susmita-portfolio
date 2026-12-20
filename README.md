@@ -14,7 +14,7 @@ GitHub Pages serves the root of `gh-pages`. After reviewing changes on `main`, f
 
 ## Assets
 
-The case studies summarise individual and team coursework. The bakery calculator uses illustrative inputs. The header frames my outdoor photograph with a responsive SVG mask with feathered edges. DM Sans and Newsreader are distributed under the SIL Open Font License. See the licence files in this directory.
+The case studies summarise individual and team coursework. The JellyCake case draws on our group’s observations and recommendations. The header frames my outdoor photograph with a responsive SVG mask with feathered edges. DM Sans and Newsreader are distributed under the SIL Open Font License. See the licence files in this directory.
 
 ## Case study photography
 

@@ -84,21 +84,21 @@ const studies = {
   },
   bakery: {
     label:'Operations Management · Group poster',
-    title:'Which bakery risks deserve attention first?',
-    intro:'At JellyCake in Glasgow, walk-in customers want fresh mochi doughnuts straight away. Custom birthday cakes take more time and cost more to produce. Our group studied how the shop could offer both without slowing service.',
-    sub:'From kitchen workflow to customer experience',
-    detail:'We mapped the process from ingredients and orders to the display counter using SIPOC. We assessed volume, variety, variation in demand and visibility, then compared quality, speed, dependability, flexibility and cost. Our failure mode and effects analysis (FMEA) highlighted three risks.',
-    lab:'Compare operational risks',
-    choices:['Stockouts','Queues','Allergens'],
+    title:'What did customers see at JellyCake?',
+    intro:'Four wide windows gave passers-by a view of the desserts and part of the kitchen. Inside, our group mapped the seating area, candy bar, doughnut and cake displays, and collaboration corner. We found that the products were easy to see, but the queue and ingredient information were less clear.',
+    sub:'Two kinds of service at one counter',
+    detail:'Walk-in customers could pick up a ready-made dessert quickly. A personalised birthday cake offered more choice but took longer and cost more to produce. We used SIPOC to map the process from customer orders and ingredients to the finished products, then examined volume, variety, changes in demand and visibility.',
+    lab:'What we observed',
+    choices:['Queues','Quality','Allergens'],
     render(i) {
-      const [frequency,severity,detection,action] = [
-        [6,7,4,'Bake smaller batches throughout the day. Mochi doughnuts stay fresh for just one day, so a large morning batch risks waste.'],
-        [7,6,2,'Separate ordering and collection points. Pack boxes of four and six during quieter periods to shorten peak queues.'],
-        [3,8,5,'Make ingredients and allergens visible at the counter. Use colour-coded labels, separate trays and dedicated tongs.']
+      return [
+        'At peak times, it could be hard to tell who was waiting to order and who was collecting a purchase. The queue gave customers few clues about where to stand.',
+        'The shop offered rotating glazes and a distinctive chewy texture. In our group’s assessment, texture scored 5 out of 5, freshness 4.5 and appearance 4.',
+        'Ingredients and allergens were not clearly displayed beside the baked goods. In our risk assessment, allergen safety had the highest severity rating at 8 out of 10.'
       ][i]
-      return '<strong>Risk priority score · '+frequency*severity*detection+'</strong><small>Occurrence '+frequency+' × severity '+severity+' × detection '+detection+' · Recalculated from group ratings</small><p>'+action+'</p>'
     },
-    takeaway:'Flavour stockouts had the highest combined score. Allergen safety had the highest severity rating, 8 out of 10. I’d look at both measures when setting priorities. The figures here use the ratings and formula from our group poster, with the totals recalculated.'
+    conclusion:'What our group recommended',
+    takeaway:'To make the queue easier to follow, we proposed separate ordering and collection points. We also recommended visible ingredient lists, colour-coded allergen labels and separate trays and tongs. These were proposals from our group study.'
   }
 }
 const dialog = $('dialog')
@@ -130,7 +130,7 @@ const examples = new Map()
 const summaries = {
   retail: 'I found a subsidiary in the data and checked both retailers’ group accounts. Only Tesco’s margin recovered in 2024.',
   charging: 'I compared five driver segments and proposed a pilot to see whether clearer public access could attract new users and encourage repeat visits.',
-  bakery: 'Our group assessed stockouts, queues and allergen safety. Running out of popular flavours ranked highest overall, while allergens posed the most severe risk.'
+  bakery: 'At JellyCake in Glasgow, customers could see into the kitchen through four wide windows. At the counter, it was harder to see where to queue or which products contained allergens.'
 }
 for (const [i,id] of ids.entries()) {
   const card = $('#'+id)
@@ -182,7 +182,7 @@ function route() {
   if (!dialog.open) opener = document.activeElement
   restoreExample()
   const study = studies[id]
-  $('#case-body').innerHTML = '<p class="eyebrow">'+study.label+'</p><h2 id="case-title">'+study.title+'</h2><p>'+study.intro+'</p><h3>'+study.sub+'</h3><p>'+study.detail+'</p><div id="example"></div><h3>What I’d check next</h3><p>'+study.takeaway+'</p>'
+  $('#case-body').innerHTML = '<p class="eyebrow">'+study.label+'</p><h2 id="case-title">'+study.title+'</h2><p>'+study.intro+'</p><h3>'+study.sub+'</h3><p>'+study.detail+'</p><div id="example"></div><h3>'+(study.conclusion || 'What I’d check next')+'</h3><p>'+study.takeaway+'</p>'
   openExample(id)
   next.href = '#case-'+ids[(ids.indexOf(id)+1)%ids.length]
   if (!dialog.open) dialog.showModal()
