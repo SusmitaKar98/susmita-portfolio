@@ -4,16 +4,21 @@ const menu = $('.menu')
 function toggleMenu(open) {
   header.classList.toggle('open', open)
   menu.setAttribute('aria-expanded', String(open))
+  if (open) $('nav a').focus({preventScroll:true})
 }
 menu.onclick = () => toggleMenu(!header.classList.contains('open'))
+document.querySelectorAll('a svg, button svg, .place svg').forEach(icon => icon.setAttribute('aria-hidden','true'))
 document.addEventListener('click', e => {
-  if (!menu.contains(e.target)) toggleMenu(false)
+  if (header.classList.contains('open') && !menu.contains(e.target)) toggleMenu(false)
 })
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && header.classList.contains('open')) {
     toggleMenu(false)
     menu.focus()
   }
+})
+header.addEventListener('focusout', e => {
+  if (!header.contains(e.relatedTarget) && header.classList.contains('open')) toggleMenu(false)
 })
 const nav = [...document.querySelectorAll('nav a')]
 function updateNav() {
@@ -27,9 +32,6 @@ function updateNav() {
 }
 addEventListener('scroll', updateNav, {passive:true})
 updateNav()
-if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
-  $('.hero').onpointermove = e => $('#name').style.setProperty('--lean', (0.5 - e.clientX / innerWidth)*18 + 'px')
-}
 let clearCopy
 $('#copy').onclick = async () => {
   const status = $('.mail small')
@@ -58,7 +60,7 @@ const studies = {
       const [tesco,sainsburys] = [[3.31,2.86],[1.52,1.04],[3.36,.85]][i]
       return ['Tesco','Sainsbury’s'].map((name,n) => {
         const value = [tesco,sainsburys][n]
-        return '<strong>'+name+' &nbsp; '+value.toFixed(2)+'%</strong><span style="width:'+value*25+'%;background:'+(n?'#b35229':'#22604f')+'"></span>'
+        return '<strong>'+name+' &nbsp; '+value.toFixed(2)+'%</strong><span style="width:'+value*25+'%;background:'+(n?'#923b50':'#22604f')+'"></span>'
       }).join('') + '<p>Gap of '+(tesco-sainsburys).toFixed(2)+' percentage points</p><small>Source · My MBA analysis of FAME group figures, 2022–24</small>'
     },
     takeaway:'Tesco’s margin finished just 0.05 percentage points above 2022, yet its return on capital employed rose from 6.12% to 8.62%. I’d separate the change in operating profit from the change in capital employed before attributing the recovery to better trading.'
@@ -95,48 +97,103 @@ const dialog = $('dialog')
 const ids = Object.keys(studies)
 const next = $('#next')
 let opener
-function showLab(study) {
-  const lab = $('.lab')
+function buildLab(study) {
+  const lab = document.createElement('section')
+  lab.className = 'lab'
+  lab.setAttribute('aria-label', study.lab)
+  const heading = '<h4>'+study.lab+'</h4>'
   if (study.interactive) {
-    lab.innerHTML += '<p>Suppose the bakery makes 60 in the morning and customers want 95 that day. Set the afternoon batch size.</p><br><label for="batch">Afternoon batch · <b></b></label><input id="batch" type="range" min="0" max="60" step="5" value="20"><output for="batch"></output><p><small>Illustrative numbers. This simple model assumes customers can wait for the second batch.</small></p>'
-    const range = $('#batch')
+    lab.innerHTML = heading + '<p>Suppose the bakery makes 60 in the morning and customers want 95 that day. Set the afternoon batch size.</p><label for="batch">Afternoon batch · <b></b></label><input id="batch" type="range" min="0" max="60" step="5" value="20"><output for="batch"></output><p><small>Illustrative numbers. This simple model assumes customers can wait for the second batch.</small></p>'
+    const range = lab.querySelector('input')
     range.oninput = () => {
       const n = Number(range.value)
-      $('.lab b').textContent = n
-      $('.lab output').textContent = (60+n)+' baked · '+Math.min(95,60+n)+' sold · '+Math.max(0,n-35)+' left · '+Math.max(0,35-n)+' missed sales'
+      lab.querySelector('b').textContent = n
+      lab.querySelector('output').textContent = (60+n)+' baked · '+Math.min(95,60+n)+' sold · '+Math.max(0,n-35)+' left · '+Math.max(0,35-n)+' missed sales'
     }
     range.oninput()
   } else {
-    lab.innerHTML += '<div></div><output aria-live="polite"></output>'
+    lab.innerHTML = heading + '<div></div><output aria-live="polite"></output>'
     const buttons = study.choices.map((label,i) => {
       const button = document.createElement('button')
       button.textContent = label
       button.onclick = () => {
         buttons.forEach(b => b.setAttribute('aria-pressed', String(b===button)))
-        $('.lab output').innerHTML = study.render(i)
+        lab.querySelector('output').innerHTML = study.render(i)
       }
-      $('.lab div').append(button)
+      lab.querySelector('div').append(button)
       return button
     })
     buttons[study === studies.retail ? 2 : 0].click()
   }
+  return lab
 }
+// Each case has one interactive example. Keep its state and its space on the page
+// while the visitor works with it in the reader.
+const examples = new Map()
+const summaries = {
+  retail: 'I found a subsidiary in the data and checked both retailers’ group accounts. Only Tesco’s margin recovered in 2024.',
+  charging: 'Can you charge here if you bought your car elsewhere? I proposed three ways to make public charging clearer for drivers.',
+  bakery: 'Our team proposed a second bake to keep popular flavours available and limit waste. How many should go in the oven?'
+}
+for (const [i,id] of ids.entries()) {
+  const card = $('#'+id)
+  const link = card.querySelector('a')
+  const title = card.querySelector('h3').textContent
+  const subject = card.querySelector('.eyebrow')
+  subject.textContent = subject.textContent.split('/').pop().trim()
+  card.querySelector('p:not(.eyebrow)').textContent = summaries[id]
+  link.firstChild.textContent = 'Read the case study '
+  link.setAttribute('aria-label','Read the case study about '+title)
+  link.setAttribute('aria-haspopup','dialog')
+  const heading = document.querySelectorAll('#skills h3')[i]
+  const example = document.createElement('a')
+  example.href = '#'+id
+  example.textContent = heading.textContent
+  example.append(link.querySelector('svg').cloneNode(true))
+  example.setAttribute('aria-label',heading.textContent+' example, '+title)
+  heading.replaceChildren(example)
+  const slot = document.createElement('div')
+  slot.className = 'example-slot'
+  const lab = buildLab(studies[id])
+  link.before(slot)
+  slot.append(lab)
+  examples.set(id,{slot,lab})
+}
+
+function restoreExample() {
+  for (const {slot,lab} of examples.values()) {
+    if (slot.contains(lab)) continue
+    slot.append(lab)
+    slot.style.height = ''
+  }
+}
+
+function openExample(id) {
+  const {slot,lab} = examples.get(id)
+  slot.style.height = slot.offsetHeight+'px'
+  $('#example').replaceWith(lab)
+}
+
+dialog.addEventListener('close',restoreExample)
+
 function route() {
   const id = location.hash.slice(6)
   if (!location.hash.startsWith('#case-') || !ids.includes(id)) {
-    if (dialog.open) dialog.close()
+    if (dialog.open) { restoreExample(); dialog.close() }
     return
   }
   if (!dialog.open) opener = document.activeElement
+  restoreExample()
   const study = studies[id]
-  $('#case-body').innerHTML = '<p class="eyebrow">'+study.label+'</p><h2 id="case-title">'+study.title+'</h2><p>'+study.intro+'</p><h3>'+study.sub+'</h3><p>'+study.detail+'</p><section class="lab"><h3>'+study.lab+'</h3></section><h3>What I’d check next</h3><p>'+study.takeaway+'</p>'
-  showLab(study)
+  $('#case-body').innerHTML = '<p class="eyebrow">'+study.label+'</p><h2 id="case-title">'+study.title+'</h2><p>'+study.intro+'</p><h3>'+study.sub+'</h3><p>'+study.detail+'</p><div id="example"></div><h3>What I’d check next</h3><p>'+study.takeaway+'</p>'
+  openExample(id)
   next.href = '#case-'+ids[(ids.indexOf(id)+1)%ids.length]
   if (!dialog.open) dialog.showModal()
   dialog.scrollTop = 0
   $('.close').focus({preventScroll:true})
 }
 function closeStudy() {
+  restoreExample()
   dialog.close()
   if (opener?.matches('.card a')) {
     history.replaceState(null,'','#'+opener.closest('article').id)
