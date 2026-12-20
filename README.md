@@ -14,4 +14,4 @@ GitHub Pages serves the root of `gh-pages`. After reviewing changes on `main`, f
 
 ## Assets
 
-The case studies summarise individual and team coursework. The bakery calculator uses illustrative inputs. The portrait is a lighting-adjusted cutout of my photograph. DM Sans and Newsreader are distributed under the SIL Open Font License. See the licence files in this directory.
+The case studies summarise individual and team coursework. The bakery calculator uses illustrative inputs. The header frames my outdoor photograph with a responsive SVG clipping path. DM Sans and Newsreader are distributed under the SIL Open Font License. See the licence files in this directory.
