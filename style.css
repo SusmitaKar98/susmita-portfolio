@@ -78,11 +78,20 @@ h3{font-size:22px;font-weight:560;letter-spacing:-.035em;line-height:1.24}
 .card .eyebrow,dialog .eyebrow{color:var(--accent)}
 .card .line{margin-top:28px;position:static;text-decoration:underline;text-underline-offset:7px;text-decoration-color:#31504577}
 .card .line:before{inset:0;border:0;z-index:2}
-.art{aspect-ratio:2.04;background:url(cases.webp) center top/100% auto no-repeat;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 68% 65%,#000 68%,transparent 100%);transition:transform .6s var(--ease)}
-#charging .art{background-position:center 49.7%}#bakery .art{background-position:center 99%}
-.card:hover .art{transform:scale(1.035)}
-
-/* Experience and contact */
+/* Case photography */
+.art{position:relative;overflow:hidden;align-self:stretch;margin:16px 16px 16px 6%;border-radius:15px;display:flex;background:#e0e4dc;gap:3px}
+.art:before,#retail .art:after{content:"";flex:1;background-position:center;background-size:cover;transition:transform .6s var(--ease)}
+#retail .art:before{background-image:url(tesco-maryhill.webp);background-position:74% center}
+#retail .art:after{background-image:url(sainsburys-charlton.webp);background-position:43% center}
+#charging .art:before{background-image:url(arnold-clark-wilford.webp);background-position:58% center}
+#bakery .art:before{background-image:url(mochi-doughnuts.webp);background-position:center 47%}
+@media(hover:hover){.card:not(#retail):hover .art:before{transform:scale(1.035)}}
+.photo-credits{border:0;margin:22px 0 0;color:var(--muted);font-size:14px;max-width:800px}
+.photo-credits summary{padding:10px 26px 10px 0;width:max-content;font-weight:550;color:var(--ink)}
+.photo-credits summary:after{font-size:20px;right:0}
+.photo-credits ul{list-style:none;line-height:1.8;padding:0;margin:14px 0}
+.photo-credits a{text-decoration:underline;text-underline-offset:3px}
+.photo-credits a:hover{color:var(--accent)}
 .split{display:grid;grid-template-columns:39% 54%;gap:7%}
 .split .line{margin-top:22px}
 .jobs,details,.row,.foot,#skills{border-top:1px solid var(--rule)}
@@ -146,7 +155,7 @@ h1{top:max(94px,12svh);font-size:17.5vw;gap:.23em}
 .place{display:none}.focus{max-width:440px}
 .degree{margin:12px 0 8px;font-size:clamp(32px,6.6vw,42px)}.links{margin-top:18px}
 .columns,.split,.card{grid-template-columns:1fr;gap:30px}
-.columns{margin-top:32px}.card{position:relative;top:auto!important;gap:0}.art{grid-row:1;margin-top:20px}
+.columns{margin-top:32px}.card{position:relative;top:auto!important;gap:0}.art{grid-row:1;aspect-ratio:1.6;width:calc(100% - 24px);margin:12px 12px 0;border-radius:14px}
 .card>div:first-child{padding:25px 7% 32px}.card h3{margin-top:14px}.card .line{margin-top:15px}
 .section{padding-block:70px}.deck{margin-top:32px}.lead{font-size:17px}
 }
@@ -173,6 +182,7 @@ h1{top:clamp(90px,12svh,126px);font-size:18vw;gap:.2em}
 }
 @media(min-width:541px) and (max-width:800px) and (max-height:830px){.portrait{top:24%;height:85%}}
 @media(min-width:801px) and (max-width:940px){.place{display:none}}
-.hero .portrait{width:auto;aspect-ratio:400/604;mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjQ5MCA2NTMgNDAwIDYwNCI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSIKIE02MzYgNzUwIFE2NDUgNzE4IDY2MiA2OTIgUTY4NyA2NTYgNzE1IDY2NCBRNzU0IDY2OCA3NjIgNzE5IFE3NjcgNzU2IDc4NiA3NzggUTc4NCA3ODAgNzcyIDc3OSBMNzc5IDc5OCBMNzg4IDgxNCBRODIzIDgyNiA4MzMgODU3IEw4NDkgODk5IEw4NjMgOTUwIEw4NTMgOTYwIFE4NjcgOTc4IDg1MiA5OTIgUTg2NCA5OTkgODUwIDEwNDMgTDg0NSAxMDQ3IEw4NDIgMTA2NCBMODM5IDEwNDcgTDgyOCAxMDgyIFE4NDMgMTExNCA4NTIgMTE0OSBRODMwIDExNzUgNzk3IDExODEgTDc4NCAxMjkwIEw2MzAgMTI5MCBMNjEyIDExNzEgTDU3NyAxMTYyIEw1ODYgMTEwNiBRNTcwIDExMDggNTc2IDEwODQgTDU4NSAxMDY1IEw1NjcgMTA0OCBMNTU1IDEwNDYgTDU0NSAxMDE4IEw1NTQgMTAxNCBMNTI3IDk5OSBMNTE5IDk4NCBMNTE4IDk2OSBMNTI4IDkxOSBRNTU0IDg1MSA1NzYgODMyIEw1NzggODE5IEw1OTQgODA4IEw2MDYgNzg5IEw2MjQgNzgwIFE2MDggNzgzIDYxOCA3NzkgUTYyNiA3NzIgNjM2IDc1MCBaCiBNNTkwIDkzOSBMNTg3IDk4NiBMNjAwIDk5NyBaIi8+PC9zdmc+);mask-size:100% 100%;left:62.5%;height:clamp(80%,78vw,90%);top:26%}
+/* Only soften the silhouette. Keep the photograph opaque. */
+.hero .portrait{width:auto;aspect-ratio:400/604;mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2OTAgMTA0MiIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+CjxkZWZzPjxmaWx0ZXIgaWQ9ImVkZ2UiPgo8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxLjQiLz4KPC9maWx0ZXI+PC9kZWZzPgo8cGF0aCBmaWx0ZXI9InVybCgjZWRnZSkiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iCk0yNDkgMTc4IEMyNjIgMTM0IDI4MSA4NSAzMTggNDYgQzM0MSAyMiAzNzEgOSA0MDQgMjAgQzQ0MCAyOSA0NTggNjggNDY2IDExNSBDNDcyIDE0OCA0NzcgMTgzIDQ5OCAyMTIgUTUwNyAyMjQgNDg5IDIxOCBMNDgyIDIxNSBRNDg3IDIzNSA1MDEgMjU0IFE1MDUgMjU5IDUxMCAyNzQgUTUwOSAyNzkgNTE1IDI4MSBRNTY1IDI5OSA1ODcgMzUwIEM2MTIgNDAxIDYzMSA0NTcgNjQzIDUwOSBRNjQ1IDUxNiA2MzggNTIxIFE2MjYgNTMwIDYzNiA1MzkgQzY0OCA1NTUgNjQyIDU2OCA2MzEgNTgzIFE2MjYgNTg5IDYzMSA1OTYgUTY0MSA2MTEgNjI3IDY1NyBRNjE2IDY4MiA2MTIgNjk5IFE2MDYgNzE1IDU5NiA3MjQgTDU5NSA3MTYgUTU5NCA3MTAgNTkxIDcxOCBMNTgyIDc0NSBRNjEyIDgxNSA2MjUgODUyIFE2MDIgODg0IDUzMiA5MDggTDUwNiAxMDYwIEwyNDIgMTA2MCBMMjExIDg5NyBRMTgxIDg5MSAxNTEgODgwIFExNTEgODM5IDE2NiA3ODYgUTE0NiA3ODkgMTQ3IDc3OCBRMTQ2IDc2NSAxNTQgNzQ2IEwxNjMgNzEwIEMxNDIgNjg1IDEyNSA2OTMgMTE0IDY3MiBRMTA4IDY1MSAxMTggNjM1IEMxMzIgNjIwIDk0IDYxNiA2NyA2MDAgQzM5IDU3OSA0NSA1NDUgNTUgNTEwIEM2OCA0MzcgMTA5IDM1OSAxNDUgMzI0IFExNTEgMzE4IDE1MCAzMTAgUTE0OSAyOTQgMTU4IDI4OCBRMTc5IDI3OCAxODcgMjYwIFEyMDEgMjMxIDIyNyAyMjEgUTI0MyAyMTEgMjQ5IDE3OCBaCk0xNzQgNDk0IFExNzggNTMzIDE4OSA1NzcgUTE5MiA1ODQgMTg1IDU5MCBRMTg0IDU5MiAxNzggNTg2IEwxNjcgNTc4IFExNzQgNTUyIDE3NCA0OTQgWiIvPjwvc3ZnPg==);mask-size:100% 100%;left:62.5%;height:clamp(80%,78vw,90%);top:26%}
 @media(max-width:800px){.hero .portrait{height:87%;top:21%;left:50%}}
 @media(max-width:540px){.hero .portrait{height:min(82%,158vw);top:calc(clamp(90px,12svh,126px) + 15vw)}}

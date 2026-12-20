@@ -151,3 +151,28 @@ dialog.onclick = e => { if (e.target===dialog) closeStudy() }
 next.onclick = e => { e.preventDefault(); history.replaceState(null,'',next.hash); route() }
 addEventListener('hashchange',route)
 route()
+
+// Keep each photographer's credit and licence alongside the case studies.
+const credits = document.createElement('details')
+credits.className = 'photo-credits'
+credits.innerHTML = `
+  <summary>Photo credits</summary>
+  <p>The photographs come from Wikimedia Commons. The Arnold Clark photo shows the Nottingham dealership. The doughnuts are an example of the style studied in the Glasgow bakery project and come from a different source.</p>
+  <ul>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Tesco_Extra_store_on_Maryhill_Road%2C_Glasgow_(geograph_5856045).jpg" target="_blank" rel="noopener noreferrer">Tesco Extra store on Maryhill Road, Glasgow</a> by Garry Cornes · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Sainsbury%27s_local%2C_Charlton_-_geograph.org.uk_-_7736206.jpg" target="_blank" rel="noopener noreferrer">Sainsbury’s Local, Charlton</a> by N Chadwick · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Arnold_Clark_Motorstore%2C_Wilford%2C_Nottingham.jpg" target="_blank" rel="noopener noreferrer">Arnold Clark Motorstore, Wilford, Nottingham</a> by Andrew Abbott · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a></li>
+    <li><a href="https://commons.wikimedia.org/wiki/File:Mochi-Donuts-TM.jpg" target="_blank" rel="noopener noreferrer">Mochi-Donuts-TM</a> by Psc.bltl · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
+  </ul>
+  <p>Each photograph was resized and converted to WebP. The page crops the view to fit the screen. Each photograph and its adapted version remain under the linked licence.</p>`
+$('.deck').after(credits)
+const captions = {
+  retail: 'Tesco Extra in Glasgow and Sainsbury’s Local in Charlton, side by side.',
+  charging: 'Arnold Clark Motorstore in Wilford, Nottingham.',
+  bakery: 'A tray of glazed mochi doughnuts, shown as an example.'
+}
+for (const [id,caption] of Object.entries(captions)) {
+  const photo = document.querySelector('#'+id+' .art')
+  photo.setAttribute('role','img')
+  photo.setAttribute('aria-label', caption)
+}

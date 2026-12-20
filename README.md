@@ -14,4 +14,15 @@ GitHub Pages serves the root of `gh-pages`. After reviewing changes on `main`, f
 
 ## Assets
 
-The case studies summarise individual and team coursework. The bakery calculator uses illustrative inputs. The header frames my outdoor photograph with a responsive SVG clipping path. DM Sans and Newsreader are distributed under the SIL Open Font License. See the licence files in this directory.
+The case studies summarise individual and team coursework. The bakery calculator uses illustrative inputs. The header frames my outdoor photograph with a responsive SVG mask with feathered edges. DM Sans and Newsreader are distributed under the SIL Open Font License. See the licence files in this directory.
+
+## Case study photography
+
+The photographs come from Wikimedia Commons. The Arnold Clark photo shows the Nottingham dealership. The doughnuts are an example of the style studied in the Glasgow bakery project and come from a different source.
+
+- [Tesco Extra store on Maryhill Road, Glasgow](https://commons.wikimedia.org/wiki/File:Tesco_Extra_store_on_Maryhill_Road%2C_Glasgow_(geograph_5856045).jpg) by Garry Cornes · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [Sainsbury’s Local, Charlton](https://commons.wikimedia.org/wiki/File:Sainsbury%27s_local%2C_Charlton_-_geograph.org.uk_-_7736206.jpg) by N Chadwick · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [Arnold Clark Motorstore, Wilford, Nottingham](https://commons.wikimedia.org/wiki/File:Arnold_Clark_Motorstore%2C_Wilford%2C_Nottingham.jpg) by Andrew Abbott · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [Mochi-Donuts-TM](https://commons.wikimedia.org/wiki/File:Mochi-Donuts-TM.jpg) by Psc.bltl · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+Each photograph was resized and converted to WebP. The page crops the view to fit the screen. Each photograph and its adapted version remain under the linked licence.
