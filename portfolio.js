@@ -49,11 +49,11 @@ $('#copy').onclick = async () => {
 // Each example separates the analysis from the decision someone could make with it.
 const studies = {
   retail: {
-    label:'Finance · Group project and individual review',
+    label:'Financial Information and Analysis · Group project and individual review',
     title:'Did both supermarkets recover?',
-    intro:'I worked with two classmates on three years of financial ratios and helped select Sainsbury’s as a comparator for Tesco. At first the two margin trends looked remarkably similar.',
-    sub:'Check which company the figures describe',
-    detail:'When I revisited the figures, I found that one series belonged to a Sainsbury’s subsidiary. I checked the group accounts and compared both retailers on the same basis. Only Tesco’s profit margin recovered in 2024.',
+    intro:'I helped select Sainsbury’s as Tesco’s closest comparator by revenue and customer base using MarketLine. I analysed three years of FAME ratios with two classmates, co-produced the financial slides and completed the competitor analysis.',
+    sub:'One reporting entity changed the conclusion',
+    detail:'My original chart used Sainsbury’s Supermarkets Ltd. Its margin rose from 0.51% to 0.98% in 2024. When I checked J Sainsbury plc in my individual review, the group margin had fallen from 1.04% to 0.85%. Only Tesco recovered.',
     lab:'Group profit margins',
     choices:['2022','2023','2024'],
     render(i) {
@@ -63,34 +63,42 @@ const studies = {
         return '<strong>'+name+' &nbsp; '+value.toFixed(2)+'%</strong><span style="width:'+value*25+'%;background:'+(n?'#923b50':'#22604f')+'"></span>'
       }).join('') + '<p>Gap of '+(tesco-sainsburys).toFixed(2)+' percentage points</p><small>Source · My MBA analysis of FAME group figures, 2022–24</small>'
     },
-    takeaway:'Tesco’s margin finished just 0.05 percentage points above 2022, yet its return on capital employed rose from 6.12% to 8.62%. I’d separate the change in operating profit from the change in capital employed before attributing the recovery to better trading.'
+    takeaway:'Tesco’s return on capital employed rose from 6.12% in 2022 to 8.62% in 2024, while its margin rose just 0.05 percentage points. I’d separate changes in operating profit from changes in capital employed. For our food waste balanced scorecard, I’d track waste per tonne sold alongside product availability. Empty shelves can make waste figures look better, and a fixed disposal fee may leave costs unchanged.'
   },
   charging: {
-    label:'Marketing · Individual MBA project',
-    title:'Who can charge here?',
-    intro:'A public charger can be easy to spot and still feel off limits. I wanted to understand why drivers who regularly use public chargers might pass a dealership without pulling in.',
-    sub:'Start with drivers who already charge in public',
-    detail:'I prioritised drivers unfamiliar with Arnold Clark. They already need the service. A showroom entrance, however, can make charging feel like a benefit reserved for dealership customers. My proposal tackles that uncertainty at three points.',
+    label:'Marketing Management · Individual business report',
+    title:'Why might drivers pass a public charger?',
+    intro:'I compared five customer segments and mapped how drivers might perceive Arnold Clark Charge. Even with competitive prices and free coffee, a charger on dealership grounds can look reserved for showroom customers.',
+    sub:'Make public access clear before the first visit',
+    detail:'I prioritised independent EV drivers and frequent public charging users unfamiliar with the network, with new EV owners as a secondary audience. I used the AIDA model to plan how drivers could notice the site, check prices, see other drivers’ experiences and find a bay.',
     lab:'Follow a first-time visitor',
     choices:['Finding it','Arriving','Returning'],
     render(i) {
       return [
-        'Show the charger entrance, pricing and public access in map listings. Track how often drivers ask for directions after viewing the listing.',
-        'Place “Public charging · Open to everyone” at the entrance. Mark a route straight to the bays and offer a waiting area nearby. Count first-time charging sessions.',
-        'Test a loyalty offer for frequent users. Track the share of new customers who come back within 30 days and the cost per additional repeat visit.'
+        'Use Google Maps ads and roadside billboards to show the chargers are public. Link QR codes to directions and tariffs.',
+        'Mark the entrance as open to everyone. Direct drivers to the bays and move the coffee and waiting area closer so they can stay outside the showroom.',
+        'Test a loyalty discount for frequent users and partnerships with local cafés. Track whether more drivers return to charge.'
       ][i]
     },
-    takeaway:'I’d pilot the changes at a few sites and compare them with similar locations left unchanged. I’d measure the shift in first visits and repeat use at both sets of sites before expanding the programme. This is a proposed test.'
+    takeaway:'I proposed a pilot at selected dealerships. I’d compare changes before and after the campaign with similar sites that kept their existing approach. I’d track awareness and consideration, then look for first-time sessions, repeat use and charger utilisation.'
   },
   bakery: {
-    label:'Operations · Group MBA project',
-    title:'How many doughnuts should we bake?',
-    intro:'Our team studied a bakery selling fresh mochi doughnuts alongside made-to-order cakes. Popular flavours could sell out early, but surplus doughnuts would lose their freshness by the next day.',
-    sub:'Keep part of the day’s production flexible',
-    detail:'We proposed baking in smaller batches through the day. We also suggested separate ordering and collection points so customers picking up a box could move past the queue for custom orders.',
-    lab:'Try a two-batch plan',
-    interactive:true,
-    takeaway:'I’d record sales, stockouts and leftovers by flavour and time of day. The decision to add a second bake depends on whether the extra sales and lower waste cover the labour and oven time.'
+    label:'Operations Management · Group poster',
+    title:'Which bakery risks deserve attention first?',
+    intro:'At JellyCake in Glasgow, walk-in customers want fresh mochi doughnuts straight away. Custom birthday cakes take more time and cost more to produce. Our group studied how the shop could offer both without slowing service.',
+    sub:'From kitchen workflow to customer experience',
+    detail:'We mapped the process from ingredients and orders to the display counter using SIPOC. We assessed volume, variety, variation in demand and visibility, then compared quality, speed, dependability, flexibility and cost. Our failure mode and effects analysis (FMEA) highlighted three risks.',
+    lab:'Compare operational risks',
+    choices:['Stockouts','Queues','Allergens'],
+    render(i) {
+      const [frequency,severity,detection,action] = [
+        [6,7,4,'Bake smaller batches throughout the day. Mochi doughnuts stay fresh for just one day, so a large morning batch risks waste.'],
+        [7,6,2,'Separate ordering and collection points. Pack boxes of four and six during quieter periods to shorten peak queues.'],
+        [3,8,5,'Make ingredients and allergens visible at the counter. Use colour-coded labels, separate trays and dedicated tongs.']
+      ][i]
+      return '<strong>Risk priority score · '+frequency*severity*detection+'</strong><small>Occurrence '+frequency+' × severity '+severity+' × detection '+detection+' · Recalculated from group ratings</small><p>'+action+'</p>'
+    },
+    takeaway:'Flavour stockouts had the highest combined score. Allergen safety had the highest severity rating, 8 out of 10. I’d look at both measures when setting priorities. The figures here use the ratings and formula from our group poster, with the totals recalculated.'
   }
 }
 const dialog = $('dialog')
@@ -102,29 +110,18 @@ function buildLab(study) {
   lab.className = 'lab'
   lab.setAttribute('aria-label', study.lab)
   const heading = '<h4>'+study.lab+'</h4>'
-  if (study.interactive) {
-    lab.innerHTML = heading + '<p>Suppose the bakery makes 60 in the morning and customers want 95 that day. Set the afternoon batch size.</p><label for="batch">Afternoon batch · <b></b></label><input id="batch" type="range" min="0" max="60" step="5" value="20"><output for="batch"></output><p><small>Illustrative numbers. This simple model assumes customers can wait for the second batch.</small></p>'
-    const range = lab.querySelector('input')
-    range.oninput = () => {
-      const n = Number(range.value)
-      lab.querySelector('b').textContent = n
-      lab.querySelector('output').textContent = (60+n)+' baked · '+Math.min(95,60+n)+' sold · '+Math.max(0,n-35)+' left · '+Math.max(0,35-n)+' missed sales'
+  lab.innerHTML = heading + '<div></div><output aria-live="polite"></output>'
+  const buttons = study.choices.map((label,i) => {
+    const button = document.createElement('button')
+    button.textContent = label
+    button.onclick = () => {
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b===button)))
+      lab.querySelector('output').innerHTML = study.render(i)
     }
-    range.oninput()
-  } else {
-    lab.innerHTML = heading + '<div></div><output aria-live="polite"></output>'
-    const buttons = study.choices.map((label,i) => {
-      const button = document.createElement('button')
-      button.textContent = label
-      button.onclick = () => {
-        buttons.forEach(b => b.setAttribute('aria-pressed', String(b===button)))
-        lab.querySelector('output').innerHTML = study.render(i)
-      }
-      lab.querySelector('div').append(button)
-      return button
-    })
-    buttons[study === studies.retail ? 2 : 0].click()
-  }
+    lab.querySelector('div').append(button)
+    return button
+  })
+  buttons[study === studies.retail ? 2 : 0].click()
   return lab
 }
 // Each case has one interactive example. Keep its state and its space on the page
@@ -132,8 +129,8 @@ function buildLab(study) {
 const examples = new Map()
 const summaries = {
   retail: 'I found a subsidiary in the data and checked both retailers’ group accounts. Only Tesco’s margin recovered in 2024.',
-  charging: 'Can you charge here if you bought your car elsewhere? I proposed three ways to make public charging clearer for drivers.',
-  bakery: 'Our team proposed a second bake to keep popular flavours available and limit waste. How many should go in the oven?'
+  charging: 'I compared five driver segments and proposed a pilot to see whether clearer public access could attract new users and encourage repeat visits.',
+  bakery: 'Our group assessed stockouts, queues and allergen safety. Running out of popular flavours ranked highest overall, while allergens posed the most severe risk.'
 }
 for (const [i,id] of ids.entries()) {
   const card = $('#'+id)
