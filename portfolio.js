@@ -4,9 +4,13 @@ const menu = $('.menu')
 function toggleMenu(open) {
   header.classList.toggle('open', open)
   menu.setAttribute('aria-expanded', String(open))
-  if (open) $('nav a').focus({preventScroll:true})
+
 }
-menu.onclick = () => toggleMenu(!header.classList.contains('open'))
+menu.onclick = event => {
+  const open = !header.classList.contains('open')
+  toggleMenu(open)
+  if (open && event.detail === 0) $('nav a').focus({preventScroll:true})
+}
 document.querySelectorAll('a svg, button svg, .place svg').forEach(icon => icon.setAttribute('aria-hidden','true'))
 document.addEventListener('click', e => {
   if (header.classList.contains('open') && !menu.contains(e.target)) toggleMenu(false)
@@ -17,8 +21,9 @@ document.addEventListener('keydown', e => {
     menu.focus()
   }
 })
-header.addEventListener('focusout', e => {
-  if (!header.contains(e.relatedTarget) && header.classList.contains('open')) toggleMenu(false)
+// Touch browsers can blur a link before delivering its click.
+document.addEventListener('focusin', e => {
+  if (!header.contains(e.target) && header.classList.contains('open')) toggleMenu(false)
 })
 const nav = [...document.querySelectorAll('nav a')]
 header.addEventListener('click', event => {
