@@ -40,7 +40,7 @@ nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
 .hero{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:center;justify-items:start;min-height:clamp(670px,94svh,min(69vw,1040px));padding:135px var(--gap) 88px;background:#faf3e5}
 .sky{position:absolute;inset:0;z-index:-3;background:url(glasgow.webp) 24% 100%/max(110%,1400px) auto no-repeat}
 .sky:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fcf6e9 0%,#fcf6e9f5 24%,#fcf6e9c7 39%,#fcf6e900 65%),linear-gradient(#fcf6e9 0%,#fcf6e955 37%,transparent 68%)}
-.portrait{position:absolute;z-index:-1;left:70%;top:18%;transform:translateX(-50%);height:min(111%,69vw);min-height:83%;pointer-events:none;width:auto;aspect-ratio:540/780;mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NDAgNzgwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj48ZGVmcz48ZmlsdGVyIGlkPSJmIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxLjI1Ii8+PC9maWx0ZXI+PC9kZWZzPjxwYXRoIGZpbHRlcj0idXJsKCNmKSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTc2IDE0NyBDMTc0IDExNCAxOTkgNTggMjMwIDM3IFEyNjggNyAzMTAgMzMgQzM0NCA1NSAzNjAgOTkgMzU3IDE0OCBRMzY1IDE4NSAzNzEgMjI1IEM0MDcgMjM4IDQyOSAyNDMgNDQ1IDI3MCBDNDczIDMwNyA0ODEgMzU2IDQ5NiAzNzkgTDQ4NiAzODUgQzQ5NCA0NDAgNTAwIDUwMiA1MDMgNTQwIFE1MTIgNTk0IDUwNSA3MjAgUTUyMSA3MzEgNTE0IDc1MCBMNTE5IDc4OSBMNDQ5IDc4OSBRNDY2IDc0OCA0NjIgNzEzIEM0NTMgNjM4IDQ0NiA1OTMgNDQ1IDU0NyBDNDQ0IDUyNiA0MzAgNDk4IDQyNyA0NjEgUTQxNiA0NzQgNDEyIDQ5MSBDNDEyIDUzMyA0MTkgNTMwIDQxOCA1NjYgQzQxNyA1ODkgNDQ2IDYyNyA0MzggNjMyIEw0MjIgNjQzIEM0MjMgNjc1IDQyOSA2ODEgNDI2IDcyNyBMNDQ0IDc4OSBMODkgNzg5IEw5NiA2OTAgTDkwIDY2MiBRNjUgNzU1IDczIDc4OSBMMjMgNzg5IFEzMiA3MDAgMzIgNjM4IEMzNCA1NjMgNjMgNTE4IDU5IDQ0MiBMNDUgNDI5IEM1OCAzOTEgNzYgMzA4IDk0IDI5MSBRMTE5IDI2OCAxNDIgMjUwIFExNjEgMjM5IDE2MiAyMDEgQzE2NCAxNzkgMTc1IDE2NCAxNzYgMTQ3IFogTTEyNiA0NzMgUTEyNiA0ODggMTIyIDUwOSBMMTMyIDQ4MiBaIE0xMjEgNTMyIFExMTcgNTYyIDEwMiA2MTEgTDk0IDYzMyBRMTEyIDU5MCAxMjQgNTQzIFoiLz48L3N2Zz4=);mask-size:100% 100%}
+.portrait{position:absolute;z-index:-1;left:70%;top:18%;transform:translateX(-50%);height:min(111%,69vw);min-height:83%;pointer-events:none;width:auto;aspect-ratio:540/780;mask-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NDAgNzgwIj48ZGVmcz48ZmlsdGVyIGlkPSJmIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxLjM1Ii8+PC9maWx0ZXI+PC9kZWZzPjxwYXRoIGZpbHRlcj0idXJsKCNmKSIgZD0iTTE2MCAyNDMgQzE2MCAyMjEgMTYzIDE4NiAxNjYgMTYxIEMxNzIgMTI0IDE3NiA4NCAxOTYgNTggUTIxMCAzNSAyNDEgMjggUTI2MSAxNyAyNzkgMzYgUTMwOCA0OSAzMTkgODggUTMyNiAxMDYgMzI1IDExNSBMMzMwIDExOSBMMzI3IDE0NSBRMzMyIDE4NiAzMzQgMjExIEMzMzYgMjI1IDM1NSAyMjQgMzgwIDIzMSBMNDIxIDI0MCBRNDMwIDI0MSA0MzIgMjYxIFE0MzQgMjc4IDQ1MCAzMDcgQzQ3MCAzNDMgNDczIDM3NSA0ODUgNDA1IEw1MDUgNDU4IFE1MDYgNDY2IDUwMSA0NzQgUTQ5NiA1MTkgNDc0IDUzOSBMNDQ0IDU3OCBRNDU3IDY0MCA0NjggNjc5IEw0MzQgNjg0IEw0MjUgNzE2IEw0MTUgNzIwIEw0MDkgNzkwIEwxNTIgNzkwIEwxMjggNzMxIEwxMTEgNzg2IEw2MiA3ODYgTDU2IDc0NCBRNTUgNzE5IDQ3IDY4MiBMNDcgNjI0IFE1NCA1NjggNTMgNTEyIFE2NiA0NzQgNjkgNDI5IFE2OSAzNjEgODIgMzM0IEw5NCAyNzggUTk2IDI3MSAxMDkgMjY2IFoiLz48L3N2Zz4=);mask-size:100% 100%}
 .intro{display:contents}
 .place{grid-row:1;gap:7px;font-size:15px;font-weight:500}.place svg{width:17px;color:var(--accent)}
 h1{margin:clamp(22px,2.2vw,44px) 0 .22em -.044em;font:460 min(9.34vw,149px)/1 var(--serif);letter-spacing:-.058em;word-spacing:.05em;white-space:nowrap}
@@ -236,3 +236,11 @@ dialog h3{margin:30px 0 10px}dialog .line{margin-top:28px}
 }
 @media(max-width:370px){.lab div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lab button{padding-inline:2px}}
 .example-slot{display:flow-root}
+
+#skills{border-top:1px solid var(--rule)}
+#education .jobs summary:before{background:var(--paper)}
+#education .jobs [open] summary:before{background:var(--ink)}
+footer .photo-credits{margin:0 auto;padding:0 var(--gap) 20px;max-width:none;color:#deebe3}
+footer .photo-credits summary,footer .photo-credits summary:after,footer .photo-credits a:hover{color:var(--gold)}
+footer .photo-credits p{max-width:78ch}
+@media(min-width:851px) and (max-width:1100px){nav{left:44%;gap:16px}nav a{font-size:14px}}

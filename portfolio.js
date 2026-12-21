@@ -21,6 +21,18 @@ header.addEventListener('focusout', e => {
   if (!header.contains(e.relatedTarget) && header.classList.contains('open')) toggleMenu(false)
 })
 const nav = [...document.querySelectorAll('nav a')]
+header.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]')
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+  const target = document.getElementById(link.hash.slice(1))
+  if (!target) return
+  event.preventDefault()
+  toggleMenu(false)
+  if (location.hash !== link.hash) history.pushState(null,'',link.hash)
+  target.tabIndex = -1
+  target.focus({preventScroll:true})
+  target.scrollIntoView({block:'start',behavior:'instant'})
+})
 function updateNav() {
   header.classList.toggle('scrolled', scrollY > 30)
   const current = nav.findLast(a => $(a.hash).getBoundingClientRect().top < innerHeight * .36)
@@ -219,7 +231,7 @@ credits.innerHTML = `
     <li><a href="https://commons.wikimedia.org/wiki/File:Mochi-Donuts-TM.jpg" target="_blank" rel="noopener noreferrer">Mochi-Donuts-TM</a> by Psc.bltl · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></li>
   </ul>
   <p>Each photograph was resized and converted to WebP. The page crops the view to fit the screen. Each photograph and its adapted version remain under the linked licence.</p>`
-$('.deck').after(credits)
+$('footer').append(credits)
 const captions = {
   retail: 'Tesco Extra in Glasgow and Sainsbury’s Local in Charlton, side by side.',
   charging: 'Arnold Clark Motorstore in Wilford, Nottingham.',
